@@ -26,38 +26,38 @@ import {
 import { resolveAppApiUrl } from '../utils/appPath';
 
 const STORAGE_KEYS = {
-  ALUMNI: 'alstar_alumni_v1',
-  USERS: 'alstar_users_v1',
-  INFO: 'alstar_info_v1',
-  AGENDA_CATEGORIES: 'alstar_agenda_categories_v1',
-  AGENDA_CATEGORY_META: 'alstar_agenda_category_meta_v1',
-  GAS_URL: 'alstar_gas_url_v1',
-  RESOLVED_GAS_URL: 'alstar_resolved_gas_url_v1',
-  SPREADSHEET_URL: 'alstar_spreadsheet_url_v1',
-  EMAIL_NOTIF_ENABLED: 'alstar_email_notif_v1',
-  AUTO_SYNC_10M: 'alstar_auto_sync_10m_v1',
-  THEME_MODE: 'alstar_theme_v1',
-  DIREKTORI_VIEW: 'alstar_direktori_view_v1',
-  LAST_SYNC_AT: 'alstar_last_sync_at_v1',
-  LAST_SYNC_BY: 'alstar_last_sync_by_v1',
-  PDF_COLUMNS: 'alstar_pdf_columns_v1',
-  SHEETS_BLUEPRINT_MINIMIZED: 'alstar_sheets_blueprint_min_v1',
-  CODE_GS_MINIMIZED: 'alstar_code_gs_min_v1',
-  ALUMNI_TOOLS_MINIMIZED: 'alstar_alumni_tools_minimized_v1',
-  MINIMIZED_SHEET_TABS: 'alstar_minimized_sheet_tabs_v1',
-  ALUMNI_SORT_KEY: 'alstar_alumni_sort_key_v1',
-  ALUMNI_SORT_DIR: 'alstar_alumni_sort_dir_v1',
-  ALUMNI_VIEW_MODE: 'alstar_alumni_view_mode_v1',
-  ALUMNI_LAYOUT_MODE: 'alstar_alumni_layout_mode_v1',
-  USERS_SORT_KEY: 'alstar_users_sort_key_v1',
-  USERS_SORT_DIR: 'alstar_users_sort_dir_v1',
-  USERS_VIEW_MODE: 'alstar_users_view_mode_v1',
-  USERS_LAYOUT_MODE: 'alstar_users_layout_mode_v1',
-  BLUEPRINT_LAYOUT_MODE: 'alstar_blueprint_layout_mode_v1',
-  CUSTOM_SCHOOL_UNITS: 'alstar_custom_school_units_v1',
-  CHARTS_MINIMIZED: 'alstar_charts_minimized_v1',
-  SERVER_CONFIG_SYNCED_AT: 'alstar_server_config_synced_at_v1',
-  SESSION: 'alstar_session_v1',
+  ALUMNI: 'alstarki_alumni_v1',
+  USERS: 'alstarki_users_v1',
+  INFO: 'alstarki_info_v1',
+  AGENDA_CATEGORIES: 'alstarki_agenda_categories_v1',
+  AGENDA_CATEGORY_META: 'alstarki_agenda_category_meta_v1',
+  GAS_URL: 'alstarki_gas_url_v1',
+  RESOLVED_GAS_URL: 'alstarki_resolved_gas_url_v1',
+  SPREADSHEET_URL: 'alstarki_spreadsheet_url_v1',
+  EMAIL_NOTIF_ENABLED: 'alstarki_email_notif_v1',
+  AUTO_SYNC_10M: 'alstarki_auto_sync_10m_v1',
+  THEME_MODE: 'alstarki_theme_v1',
+  DIREKTORI_VIEW: 'alstarki_direktori_view_v1',
+  LAST_SYNC_AT: 'alstarki_last_sync_at_v1',
+  LAST_SYNC_BY: 'alstarki_last_sync_by_v1',
+  PDF_COLUMNS: 'alstarki_pdf_columns_v1',
+  SHEETS_BLUEPRINT_MINIMIZED: 'alstarki_sheets_blueprint_min_v1',
+  CODE_GS_MINIMIZED: 'alstarki_code_gs_min_v1',
+  ALUMNI_TOOLS_MINIMIZED: 'alstarki_alumni_tools_minimized_v1',
+  MINIMIZED_SHEET_TABS: 'alstarki_minimized_sheet_tabs_v1',
+  ALUMNI_SORT_KEY: 'alstarki_alumni_sort_key_v1',
+  ALUMNI_SORT_DIR: 'alstarki_alumni_sort_dir_v1',
+  ALUMNI_VIEW_MODE: 'alstarki_alumni_view_mode_v1',
+  ALUMNI_LAYOUT_MODE: 'alstarki_alumni_layout_mode_v1',
+  USERS_SORT_KEY: 'alstarki_users_sort_key_v1',
+  USERS_SORT_DIR: 'alstarki_users_sort_dir_v1',
+  USERS_VIEW_MODE: 'alstarki_users_view_mode_v1',
+  USERS_LAYOUT_MODE: 'alstarki_users_layout_mode_v1',
+  BLUEPRINT_LAYOUT_MODE: 'alstarki_blueprint_layout_mode_v1',
+  CUSTOM_SCHOOL_UNITS: 'alstarki_custom_school_units_v1',
+  CHARTS_MINIMIZED: 'alstarki_charts_minimized_v1',
+  SERVER_CONFIG_SYNCED_AT: 'alstarki_server_config_synced_at_v1',
+  SESSION: 'alstarki_session_v1',
 };
 
 export function getStorageItem(key: string): string | null {
@@ -206,7 +206,7 @@ export function getAllAgendaCategoryItems(infoReuni: InfoReuni[] = []): AgendaCa
       category_id: `KAT-DEF-${idx + 1}`,
       nama_kategori: name,
       jenis: 'Standar',
-      dibuat_oleh: 'Sistem ALSTAR',
+      dibuat_oleh: 'Sistem ALSTARKI',
       status_persetujuan: 'Disetujui',
     });
   });
@@ -490,7 +490,7 @@ export async function syncDatabaseConfigFromServer(): Promise<{
       }
     }
     if (changed) {
-      emitWindowEvent('alstar-connection-changed');
+      emitWindowEvent('alstarki-connection-changed');
     }
     return {
       gasUrl: getGasUrl(),
@@ -502,28 +502,35 @@ export async function syncDatabaseConfigFromServer(): Promise<{
   }
 }
 
-export const DEFAULT_GAS_URL = 'https://s.id/gs-alstar';
-export const DEFAULT_SPREADSHEET_URL = 'https://s.id/db-alstar';
+export const DEFAULT_GAS_URL = 'https://s.id/gs-alstarki';
+export const DEFAULT_SPREADSHEET_URL = 'https://s.id/db-alstarki';
+
+function normalizeLegacyShortlink(url: string): string {
+  const trimmed = String(url || '').trim();
+  if (/^https?:\/\/s\.id\/gs-alstar\/?$/i.test(trimmed)) return DEFAULT_GAS_URL;
+  if (/^https?:\/\/s\.id\/db-alstar\/?$/i.test(trimmed)) return DEFAULT_SPREADSHEET_URL;
+  return trimmed;
+}
 
 export function getGasUrl(): string {
   const val = getStorageItem(STORAGE_KEYS.GAS_URL);
   if (val === '__LOCAL__' || val === 'LOCAL') return '';
   if (val && val.trim()) {
-    return val.trim();
+    return normalizeLegacyShortlink(val);
   }
   return DEFAULT_GAS_URL;
 }
 
 export function setGasUrl(url: string, syncServer = true): void {
   const trimmed = String(url || '').trim();
-  const normalized = normalizeConnectionUrl(trimmed);
+  const normalized = normalizeLegacyShortlink(normalizeConnectionUrl(trimmed));
   localStorage.removeItem(STORAGE_KEYS.RESOLVED_GAS_URL);
   if (!trimmed) {
     localStorage.setItem(STORAGE_KEYS.GAS_URL, '__LOCAL__');
   } else {
     localStorage.setItem(STORAGE_KEYS.GAS_URL, normalized);
   }
-  emitWindowEvent('alstar-connection-changed');
+  emitWindowEvent('alstarki-connection-changed');
   if (syncServer) {
     void persistDatabaseConfigToServer(normalized, getSpreadsheetUrl());
   }
@@ -533,7 +540,7 @@ export function getSpreadsheetUrl(): string {
   const val = getStorageItem(STORAGE_KEYS.SPREADSHEET_URL);
   if (val === '__LOCAL__' || val === 'LOCAL') return '';
   if (val && val.trim()) {
-    return val.trim();
+    return normalizeLegacyShortlink(val);
   }
   return DEFAULT_SPREADSHEET_URL;
 }
@@ -550,7 +557,7 @@ export function setSpreadsheetUrl(url: string, syncServer = true): void {
         : normalizeConnectionUrl(trimmed);
     localStorage.setItem(STORAGE_KEYS.SPREADSHEET_URL, normalized);
   }
-  emitWindowEvent('alstar-connection-changed');
+  emitWindowEvent('alstarki-connection-changed');
   if (syncServer) {
     void persistDatabaseConfigToServer(getGasUrl(), normalized);
   }
@@ -580,7 +587,7 @@ export function saveDatabaseConfig(
   } else {
     localStorage.setItem(STORAGE_KEYS.SPREADSHEET_URL, normSs);
   }
-  emitWindowEvent('alstar-connection-changed');
+  emitWindowEvent('alstarki-connection-changed');
   if (syncServer) {
     void persistDatabaseConfigToServer(normGas, normSs);
   }
@@ -647,7 +654,7 @@ export function setThemeModeLocal(mode: 'light' | 'dark', emit = true): void {
       if (mode === 'dark') document.documentElement.classList.add('dark');
       else document.documentElement.classList.remove('dark');
     }
-    if (emit) emitWindowEvent('alstar-theme-sync', mode);
+    if (emit) emitWindowEvent('alstarki-theme-sync', mode);
   } catch {
     // ignore
   }
@@ -666,7 +673,7 @@ export function getDirektoriGroupByUnit(): boolean {
 export function setDirektoriGroupByUnit(grouped: boolean, emit = true): void {
   try {
     localStorage.setItem(STORAGE_KEYS.DIREKTORI_VIEW, grouped ? 'grouped' : 'list');
-    if (emit) emitWindowEvent('alstar-settings-sync', { grouped });
+    if (emit) emitWindowEvent('alstarki-settings-sync', { grouped });
   } catch {
     // ignore
   }
@@ -1057,7 +1064,7 @@ export function setCustomSchoolUnitsLocal(units: string[], emit = true): string[
   try {
     localStorage.setItem(STORAGE_KEYS.CUSTOM_SCHOOL_UNITS, JSON.stringify(cleaned));
     if (emit) {
-      emitWindowEvent('alstar-schools-changed', cleaned);
+      emitWindowEvent('alstarki-schools-changed', cleaned);
     }
   } catch {
     // ignore
@@ -1184,7 +1191,7 @@ export function setChartsMinimizedLocal(next: Partial<ChartsMinimizedMap>): Char
   };
   try {
     localStorage.setItem(STORAGE_KEYS.CHARTS_MINIMIZED, JSON.stringify(merged));
-    emitWindowEvent('alstar-charts-minimized-sync', merged);
+    emitWindowEvent('alstarki-charts-minimized-sync', merged);
   } catch {
     // ignore
   }
@@ -4452,7 +4459,7 @@ export function parseDatabaseBackupJson(rawText: string): ParsedBackupPayload {
     !parsedSettings
   ) {
     throw new Error(
-      'File JSON tidak berisi data alumni atau agenda reuni ALSTAR yang dapat dipulihkan.'
+      'File JSON tidak berisi data alumni atau agenda reuni ALSTARKI yang dapat dipulihkan.'
     );
   }
 

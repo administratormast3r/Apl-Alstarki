@@ -12,7 +12,7 @@ export default defineConfig(() => {
       tailwindcss(),
       // Copies src/assets into dist/ so relative URLs like
       // "src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds (at both / and /alstar/). Do not remove.
+      // in production builds (at both / and /alstarki/). Do not remove.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -31,10 +31,10 @@ export default defineConfig(() => {
       {
         name: 'gas-proxy-and-shortlink-dev-middleware',
         configureServer(server) {
-          attachAlstarMiddleware(server.middlewares);
+          attachAlstarkiMiddleware(server.middlewares);
         },
         configurePreviewServer(server) {
-          attachAlstarMiddleware(server.middlewares);
+          attachAlstarkiMiddleware(server.middlewares);
         },
       },
     ],
@@ -60,21 +60,21 @@ export default defineConfig(() => {
   };
 });
 
-function attachAlstarMiddleware(middlewares: Connect.Server) {
-  // Support serving under http://tarakanita.ddns.net/alstar/ and http://localhost:9630/alstar/
+function attachAlstarkiMiddleware(middlewares: Connect.Server) {
+  // Support serving under http://tarakanita.ddns.net/alstarki/ and http://localhost:9630/alstarki/
   middlewares.use((req, res, next) => {
     const rawUrl = req.url || '/';
     const qIndex = rawUrl.indexOf('?');
     const pathname = qIndex >= 0 ? rawUrl.slice(0, qIndex) : rawUrl;
     const query = qIndex >= 0 ? rawUrl.slice(qIndex) : '';
-    if (pathname === '/alstar') {
+    if (pathname === '/alstarki') {
       res.statusCode = 301;
-      res.setHeader('Location', `/alstar/${query}`);
+      res.setHeader('Location', `/alstarki/${query}`);
       res.end();
       return;
     }
-    if (pathname.startsWith('/alstar/')) {
-      const stripped = pathname.slice('/alstar'.length) || '/';
+    if (pathname.startsWith('/alstarki/')) {
+      const stripped = pathname.slice('/alstarki'.length) || '/';
       req.url = `${stripped}${query}`;
     }
     next();
@@ -231,9 +231,9 @@ function attachAlstarMiddleware(middlewares: Connect.Server) {
           return;
         }
       }
-      res.end(JSON.stringify({spreadsheetUrl: 'https://s.id/db-alstar', gasUrl: 'https://s.id/gs-alstar'}));
+      res.end(JSON.stringify({spreadsheetUrl: 'https://s.id/db-alstarki', gasUrl: 'https://s.id/gs-alstarki'}));
     } catch {
-      res.end(JSON.stringify({spreadsheetUrl: 'https://s.id/db-alstar', gasUrl: 'https://s.id/gs-alstar'}));
+      res.end(JSON.stringify({spreadsheetUrl: 'https://s.id/db-alstarki', gasUrl: 'https://s.id/gs-alstarki'}));
     }
   });
 

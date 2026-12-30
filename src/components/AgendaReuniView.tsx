@@ -117,7 +117,11 @@ export function AgendaReuniView({ infoReuni }: AgendaReuniViewProps) {
                         {hasWa && (
                           <a
                             href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
-                              `Halo Panitia, saya ingin bertanya terkait agenda "${agenda.judul}" di ${appName} (Alumni Sekolah Tarakanita).`
+                              `Halo Panitia, saya ingin bertanya terkait agenda "${agenda.judul}" di ${
+                                appName.toLowerCase().includes('alumni sekolah tarakanita')
+                                  ? appName
+                                  : `${appName} (Alumni Sekolah Tarakanita)`
+                              }.`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"

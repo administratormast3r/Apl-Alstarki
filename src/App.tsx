@@ -94,11 +94,11 @@ export default function App() {
       void refreshDbStatus();
     }, 60000);
 
-    window.addEventListener('alstar-connection-changed', handleConn);
+    window.addEventListener('alstarki-connection-changed', handleConn);
     window.addEventListener('focus', handleFocus);
     return () => {
       window.clearInterval(intervalId);
-      window.removeEventListener('alstar-connection-changed', handleConn);
+      window.removeEventListener('alstarki-connection-changed', handleConn);
       window.removeEventListener('focus', handleFocus);
     };
   }, [loadPublic, refreshDbStatus]);
@@ -252,7 +252,7 @@ export default function App() {
       <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-12 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
           <p>
-            © {new Date().getFullYear()} ALSTAR (Alumni Sekolah Tarakanita) · Jejaring Alumni &amp; Humas Sekolah Yayasan Tarakanita
+            © {new Date().getFullYear()} ALSTARKI (Alumni Sekolah Tarakanita) · Jejaring Alumni &amp; Humas Sekolah Yayasan Tarakanita
           </p>
           <div className="flex items-center gap-4">
             <button

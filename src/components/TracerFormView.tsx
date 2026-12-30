@@ -72,8 +72,8 @@ export function TracerFormView({ onSaved }: TracerFormViewProps) {
 
   useEffect(() => {
     const syncSchools = () => setSchoolUnits(getAllSchoolUnits());
-    window.addEventListener('alstar-schools-changed', syncSchools);
-    return () => window.removeEventListener('alstar-schools-changed', syncSchools);
+    window.addEventListener('alstarki-schools-changed', syncSchools);
+    return () => window.removeEventListener('alstarki-schools-changed', syncSchools);
   }, []);
 
   const handlePhotoFileChange = async (e: ChangeEvent<HTMLInputElement>) => {

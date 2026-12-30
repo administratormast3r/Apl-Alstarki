@@ -137,9 +137,9 @@ appRouter.get('/api/server-config', (_req, res) => {
         return;
       }
     }
-    res.json({ spreadsheetUrl: 'https://s.id/db-alstar', gasUrl: 'https://s.id/gs-alstar' });
+    res.json({ spreadsheetUrl: 'https://s.id/db-alstarki', gasUrl: 'https://s.id/gs-alstarki' });
   } catch {
-    res.json({ spreadsheetUrl: 'https://s.id/db-alstar', gasUrl: 'https://s.id/gs-alstar' });
+    res.json({ spreadsheetUrl: 'https://s.id/db-alstarki', gasUrl: 'https://s.id/gs-alstarki' });
   }
 });
 
@@ -318,7 +318,7 @@ app.use((err: unknown, req: express.Request, res: express.Response, next: expres
 
 if (!fs.existsSync(distDir)) {
   console.warn(
-    '[ALSTAR] Folder dist/ belum ditemukan. Jalankan "npm run build" terlebih dahulu sebelum menjalankan server produksi lokal.'
+    '[ALSTARKI] Folder dist/ belum ditemukan. Jalankan "npm run build" terlebih dahulu sebelum menjalankan server produksi lokal.'
   );
 }
 
@@ -335,23 +335,23 @@ appRouter.get('*', (_req, res) => {
   }
 });
 
-// Redirect /alstar (tanpa trailing slash) ke /alstar/ agar aset relatif & subpath selalu akurat
+// Redirect /alstarki (tanpa trailing slash) ke /alstarki/ agar aset relatif & subpath selalu akurat
 app.use((req, res, next) => {
-  if (req.method === 'GET' && req.path === '/alstar' && !req.originalUrl.startsWith('/alstar/')) {
+  if (req.method === 'GET' && req.path === '/alstarki' && !req.originalUrl.startsWith('/alstarki/')) {
     const qIdx = req.originalUrl.indexOf('?');
     const query = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
-    res.redirect(301, `/alstar/${query}`);
+    res.redirect(301, `/alstarki/${query}`);
     return;
   }
   next();
 });
 
-// Layani aplikasi di subpath /alstar/ (http://tarakanita.ddns.net/alstar/) sekaligus root /
-app.use('/alstar', appRouter);
+// Layani aplikasi di subpath /alstarki/ (http://tarakanita.ddns.net/alstarki/) sekaligus root /
+app.use('/alstarki', appRouter);
 app.use('/', appRouter);
 
 app.listen(PORT, HOST, () => {
   console.log(
-    `ALSTAR (Alumni Sekolah Tarakanita) Server berjalan di http://localhost:${PORT} dan http://localhost:${PORT}/alstar/ (bind ${HOST}:${PORT})`
+    `ALSTARKI (Alumni Sekolah Tarakanita) Server berjalan di http://localhost:${PORT} dan http://localhost:${PORT}/alstarki/ (bind ${HOST}:${PORT})`
   );
 });

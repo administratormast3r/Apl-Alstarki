@@ -49,8 +49,8 @@ export function DirektoriView({
 
   useEffect(() => {
     const syncSchools = () => setSchoolsRevision((v) => v + 1);
-    window.addEventListener('alstar-schools-changed', syncSchools);
-    return () => window.removeEventListener('alstar-schools-changed', syncSchools);
+    window.addEventListener('alstarki-schools-changed', syncSchools);
+    return () => window.removeEventListener('alstarki-schools-changed', syncSchools);
   }, []);
 
   useEffect(() => {
@@ -80,9 +80,9 @@ export function DirektoriView({
         setGroupByUnit(getDirektoriGroupByUnit());
       }
     };
-    window.addEventListener('alstar-settings-sync', handleSettingsSync);
+    window.addEventListener('alstarki-settings-sync', handleSettingsSync);
     return () => {
-      window.removeEventListener('alstar-settings-sync', handleSettingsSync);
+      window.removeEventListener('alstarki-settings-sync', handleSettingsSync);
     };
   }, []);
 

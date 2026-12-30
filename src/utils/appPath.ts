@@ -1,4 +1,4 @@
-export const APP_SUBPATH = '/alstar';
+export const APP_SUBPATH = '/alstarki';
 
 export function getAppBasePath(): string {
   if (typeof window === 'undefined') return '/';
@@ -14,7 +14,7 @@ export function resolveAppAssetUrl(pathOrUrl?: string): string {
   if (!raw) return '';
   if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
   const clean = raw.replace(/^(\.\/|\/)+/, '');
-  if (clean.startsWith('alstar/')) {
+  if (clean.startsWith('alstarki/')) {
     return `/${clean}`;
   }
   return `${getAppBasePath()}${clean}`;

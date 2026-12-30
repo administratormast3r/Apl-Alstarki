@@ -106,7 +106,7 @@ export const SHEETS_BLUEPRINT: {
       'Menyimpan seluruh konfigurasi aplikasi hingga detail terkecil (30 kunci): identitas & branding (app_name, app_tagline, app_creator terkunci Antonius Seno Pratomo, S.Kom., app_logo_url, app_banner_url kustom hasil auto-fit <= 49.500 karakter), daftar kategori/unit sekolah Tarakanita tambahan (custom_school_units), status minimize masing-masing grafik persebaran alumni (charts_minimized), preferensi ekspor kolom PDF A4 (pdf_export_columns), notifikasi email, auto-kirim 10 menit, tema tampilan (theme_mode), tampilan direktori (default_direktori_view), status minimize panel Code.gs, Struktur 5 Tab & Panel Alat Data Alumni (sheets_blueprint_minimized, code_gs_minimized, alumni_tools_minimized, minimized_sheet_tabs), mode tampilan grup/daftar, mode tata letak Tabel/Grid Kartu pada seluruh tabel (alumni_view_mode, alumni_layout_mode, alumni_sort_key, alumni_sort_dir, users_view_mode, users_layout_mode, users_sort_key, users_sort_dir, blueprint_layout_mode), tautan Web App & Spreadsheet, versi script, serta audit sinkronisasi (last_sync_at & last_sync_by).',
     columns: [
       { col: 'A', name: 'setting_key', type: 'String (PK)', example: 'app_name', note: '30 kunci: app_name, app_tagline, app_creator, app_logo_url, app_banner_url, pdf_export_columns, email_notif_enabled, auto_sync_10m, theme_mode, default_direktori_view, sheets_blueprint_minimized, code_gs_minimized, alumni_tools_minimized, minimized_sheet_tabs, alumni_view_mode, alumni_layout_mode, alumni_sort_key, alumni_sort_dir, users_view_mode, users_layout_mode, users_sort_key, users_sort_dir, blueprint_layout_mode, custom_school_units, charts_minimized, spreadsheet_url, gas_web_app_url, code_gs_version, last_sync_at, last_sync_by' },
-      { col: 'B', name: 'setting_value', type: 'String', example: 'ALSTAR', note: 'Nilai pengaturan aktif (gambar auto-fit terkompresi <= 49.500 karakter)' },
+      { col: 'B', name: 'setting_value', type: 'String', example: 'ALSTARKI', note: 'Nilai pengaturan aktif (gambar auto-fit terkompresi <= 49.500 karakter)' },
       { col: 'C', name: 'keterangan', type: 'String', example: 'Nama resmi aplikasi', note: 'Deskripsi pengaturan' },
       { col: 'D', name: 'updated_at', type: 'ISO Date', example: '2026-12-12T10:00:00Z', note: 'Waktu pembaruan' },
     ],
@@ -129,10 +129,10 @@ function escapeSingleQuotedJs(str: string): string {
 }
 
 export function buildCodeGsSource(customSpreadsheetLink?: string): string {
-  const embeddedLink = escapeSingleQuotedJs((customSpreadsheetLink || 'https://s.id/db-alstar').trim());
+  const embeddedLink = escapeSingleQuotedJs((customSpreadsheetLink || 'https://s.id/db-alstarki').trim());
 
   return `/**
- * ALSTAR (Alumni Sekolah Tarakanita) — Google Apps Script Backend API (Web App)
+ * ALSTARKI (Alumni Sekolah Tarakanita) — Google Apps Script Backend API (Web App)
  * Jaringan Sekolah Yayasan Tarakanita
  *
  * Versi Script : 2.34.0 (2026-12-12)
@@ -146,7 +146,7 @@ export function buildCodeGsSource(customSpreadsheetLink?: string): string {
  *                Reset Data Database selektif (adminResetDatabase: hapus alumni, agenda & koordinator sambil mempertahankan Pengaturan & akun Super Admin),
  *                cek status koneksi online/offline (?action=ping), proteksi akun sesi aktif (anti-hapus & anti-unverifikasi),
  *                cakupan ketat unit Koordinator Alumni, serta endpoint statistik persebaran Angkatan, Unit Sekolah & Bidang Pekerjaan (?action=getStats).
- *                Mendukung penayangan web di root maupun subpath /alstar/ (http://tarakanita.ddns.net/alstar/) dan lokal port 9630 (http://localhost:9630/alstar/).
+ *                Mendukung penayangan web di root maupun subpath /alstarki/ (http://tarakanita.ddns.net/alstarki/) dan lokal port 9630 (http://localhost:9630/alstarki/).
  *
  * CARA MENGHUBUNGKAN DATABASE SPREADSHEET & DEPLOY WEB APP:
  * - Langkah 1: Buka Google Spreadsheet database Anda > klik Extensions > Apps Script, tempel seluruh script ini.
@@ -163,7 +163,7 @@ export function buildCodeGsSource(customSpreadsheetLink?: string): string {
 const CODE_GS_VERSION = '2.34.0';
 const CODE_GS_RELEASE_DATE = '2026-12-12';
 const DEFAULT_PDF_COLUMNS_GS = 'no,unit_sekolah,nama_lengkap,angkatan,no_whatsapp,email,kota_domisili,status_studi,status_aktivitas,status_verifikasi';
-const DEFAULT_APP_NAME_GS = 'ALSTAR';
+const DEFAULT_APP_NAME_GS = 'ALSTARKI (Alumni Sekolah Tarakanita)';
 const DEFAULT_APP_TAGLINE_GS = 'Alumni Sekolah Tarakanita · Sistem Pendataan, Tracer Study & Jejaring Alumni Sekolah Yayasan Tarakanita';
 const DEFAULT_APP_CREATOR_GS = 'Antonius Seno Pratomo, S.Kom.';
 
@@ -417,7 +417,7 @@ function ensureCategoriesSeeded_(ss, infoRows, extraNames, authorName, syncOptio
   }
 
   for (let d = 0; d < DEFAULT_AGENDA_CATEGORIES_GS.length; d++) {
-    queueIfMissing(DEFAULT_AGENDA_CATEGORIES_GS[d], 'Standar', 'Sistem ALSTAR', 'Disetujui', nowIso);
+    queueIfMissing(DEFAULT_AGENDA_CATEGORIES_GS[d], 'Standar', 'Sistem ALSTARKI', 'Disetujui', nowIso);
   }
 
   if (syncOptions && Array.isArray(syncOptions.categoryItems)) {
@@ -585,8 +585,16 @@ function ensureSettingsSeeded_(ss, props) {
     map['spreadsheet_url'] = ss.getUrl();
   }
   const curAppName = String(map['app_name'] || '').trim();
-  if (!curAppName || curAppName.toUpperCase() === 'JEJAK TARKI') {
-    toUpsert.push({ key: 'app_name', value: DEFAULT_APP_NAME_GS, keterangan: 'Nama resmi aplikasi (ALSTAR — Alumni Sekolah Tarakanita)' });
+  const curAppNameUpper = curAppName.toUpperCase();
+  if (
+    !curAppName ||
+    curAppNameUpper === 'JEJAK TARKI' ||
+    curAppNameUpper === 'ALSTAR' ||
+    curAppNameUpper === 'ALSTARKI' ||
+    curAppNameUpper.indexOf('ALSTAR ') === 0 ||
+    curAppNameUpper.indexOf('ALSTAR(') === 0
+  ) {
+    toUpsert.push({ key: 'app_name', value: DEFAULT_APP_NAME_GS, keterangan: 'Nama resmi aplikasi (ALSTARKI — Alumni Sekolah Tarakanita)' });
     map['app_name'] = DEFAULT_APP_NAME_GS;
   }
   const curTagline = String(map['app_tagline'] || '').trim();
@@ -684,7 +692,7 @@ function ensureSettingsSeeded_(ss, props) {
     map['last_sync_by'] = '';
   }
   if (String(map['code_gs_version'] || '') !== CODE_GS_VERSION) {
-    toUpsert.push({ key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTAR' });
+    toUpsert.push({ key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTARKI' });
   }
 
   if (toUpsert.length > 0) {
@@ -747,7 +755,7 @@ function setupInitialDatabase() {
   ensureSheetWithHeaders_(ss, SHEET_NAMES.USERS, USER_HEADERS);
   const infoSheet = ensureSheetWithHeaders_(ss, SHEET_NAMES.INFO, INFO_HEADERS);
   const infoRows = sheetToObjects_(infoSheet);
-  ensureCategoriesSeeded_(ss, infoRows, [], 'Sistem ALSTAR');
+  ensureCategoriesSeeded_(ss, infoRows, [], 'Sistem ALSTARKI');
   ensureSettingsSeeded_(ss, props);
 }
 
@@ -967,7 +975,7 @@ function handleGetPublicData_() {
   const existingUsers = getExistingUsers_(usersSheet);
   const alumniRows = sheetToObjects_(alumniSheet);
   const infoRows = sheetToObjects_(infoSheet);
-  const catState = ensureCategoriesSeeded_(ss, infoRows, [], 'Sistem ALSTAR');
+  const catState = ensureCategoriesSeeded_(ss, infoRows, [], 'Sistem ALSTARKI');
   const settingsState = ensureSettingsSeeded_(ss, props);
 
   const publicAlumni = alumniRows.map(function (row) {
@@ -2162,7 +2170,7 @@ function handleAdminSyncPush_(token, incomingList, incomingInfoList, incomingCat
     const settingsBatch = [
       { key: 'last_sync_at', value: nowIso, keterangan: 'Waktu kirim data terakhir oleh ' + session.nama_lengkap },
       { key: 'last_sync_by', value: session.nama_lengkap + ' (' + syncRoleLabel + ')', keterangan: 'Pengurus yang terakhir melakukan sinkronisasi' },
-      { key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTAR' }
+      { key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTARKI' }
     ];
     if (settingsInput) {
       if (typeof settingsInput.emailNotifEnabled === 'boolean') {
@@ -2847,7 +2855,7 @@ function handleAdminGenerateAlumniUsers_(token, incomingAlumni) {
     upsertSettingsBatch_(ss, [
       { key: 'last_sync_at', value: nowIso, keterangan: 'Waktu sinkronisasi terakhir oleh ' + session.nama_lengkap },
       { key: 'last_sync_by', value: syncBy, keterangan: 'Pengurus yang terakhir melakukan sinkronisasi' },
-      { key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTAR' }
+      { key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTARKI' }
     ]);
 
     const parts = [];
@@ -3017,7 +3025,7 @@ function handleAdminImportAlumni_(token, incomingAlumni) {
     upsertSettingsBatch_(ss, [
       { key: 'last_sync_at', value: nowIso, keterangan: 'Waktu impor Excel & sinkronisasi terakhir oleh ' + session.nama_lengkap },
       { key: 'last_sync_by', value: syncBy, keterangan: 'Pengurus yang terakhir melakukan sinkronisasi' },
-      { key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTAR' }
+      { key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTARKI' }
     ]);
 
     return {
@@ -3071,7 +3079,7 @@ function handleAdminResetDatabase_(token) {
         catSheet.deleteRow(c + 2);
       }
     }
-    ensureCategoriesSeeded_(ss, [], [], 'Sistem ALSTAR');
+    ensureCategoriesSeeded_(ss, [], [], 'Sistem ALSTARKI');
 
     // 4. Hapus seluruh akun Koordinator Alumni di tab Users, PERTAHANKAN akun Super Admin
     const usersSheet = ensureSheetWithHeaders_(ss, SHEET_NAMES.USERS, USER_HEADERS);
@@ -3093,7 +3101,7 @@ function handleAdminResetDatabase_(token) {
     upsertSettingsBatch_(ss, [
       { key: 'last_sync_at', value: nowIso, keterangan: 'Reset Data Database oleh ' + session.nama_lengkap },
       { key: 'last_sync_by', value: syncBy, keterangan: 'Pengurus yang terakhir melakukan sinkronisasi' },
-      { key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTAR' }
+      { key: 'code_gs_version', value: CODE_GS_VERSION, keterangan: 'Versi backend Google Apps Script ALSTARKI' }
     ]);
 
     return {
@@ -3124,7 +3132,7 @@ function sendFonnteNotification_(alumni, isUpdate) {
   const pesan =
     'Salam Tarakanita! ✨\\n\\n' +
     'Terima kasih Kak *' + alumni.nama_lengkap + '* (' + (alumni.unit_sekolah || 'Sekolah Tarakanita') + ' · Angkatan ' + alumni.angkatan + ') ' +
-    'telah melakukan ' + actionText + ' pada *ALSTAR (Alumni Sekolah Tarakanita)*.\\n\\n' +
+    'telah melakukan ' + actionText + ' pada *ALSTARKI (Alumni Sekolah Tarakanita)*.\\n\\n' +
     '• ID Alumni: ' + alumni.id_alumni + '\\n' +
     '• Domisili: ' + alumni.kota_domisili + '\\n' +
     '• Status: ' + alumni.status_aktivitas + '\\n\\n' +
@@ -3154,13 +3162,13 @@ function sendEmailNotification_(alumni, isUpdate, isForceDisabled) {
   }
   if (!alumni.email) return;
   const subject = isUpdate
-    ? '[ALSTAR] Konfirmasi Pembaruan Data Alumni — ' + alumni.nama_lengkap
-    : '[ALSTAR] Selamat Datang di Jejaring Alumni Sekolah Yayasan Tarakanita';
+    ? '[ALSTARKI] Konfirmasi Pembaruan Data Alumni — ' + alumni.nama_lengkap
+    : '[ALSTARKI] Selamat Datang di Jejaring Alumni Sekolah Yayasan Tarakanita';
 
   const body =
     'Salam Tarakanita,\\n\\n' +
     'Terima kasih Kak ' + alumni.nama_lengkap + ' (' + (alumni.unit_sekolah || 'Sekolah Tarakanita') + ' · Angkatan ' + alumni.angkatan + ') ' +
-    'telah melengkapi data pada portal ALSTAR (Alumni Sekolah Tarakanita).\\n\\n' +
+    'telah melengkapi data pada portal ALSTARKI (Alumni Sekolah Tarakanita).\\n\\n' +
     'ID Alumni: ' + alumni.id_alumni + '\\n' +
     'Domisili: ' + alumni.kota_domisili + ', ' + alumni.negara_domisili + '\\n\\n' +
     'Hormat kami,\\nTim Humas & Pengurus Alumni Yayasan Tarakanita';
@@ -3178,7 +3186,7 @@ function sendAdminConfirmationNotification_(alumni, adminName) {
   if (fonnteToken && waNumber) {
     const pesan =
       'Salam Tarakanita! ✨\\n\\n' +
-      'Data profil Anda pada *ALSTAR (Alumni Sekolah Tarakanita)* telah *RESMI DIKONFIRMASI* oleh ' + (adminName || 'Admin Sekolah') + '.\\n' +
+      'Data profil Anda pada *ALSTARKI (Alumni Sekolah Tarakanita)* telah *RESMI DIKONFIRMASI* oleh ' + (adminName || 'Admin Sekolah') + '.\\n' +
       '• ID Alumni: ' + alumni.id_alumni + '\\n' +
       '• Unit: ' + (alumni.unit_sekolah || 'Sekolah Tarakanita') + '\\n' +
       'Profil Anda kini aktif di Direktori Publik.';
@@ -3199,8 +3207,8 @@ function sendAdminConfirmationNotification_(alumni, adminName) {
     try {
       MailApp.sendEmail(
         alumni.email,
-        '[ALSTAR] Data Alumni Anda Telah Terverifikasi',
-        'Halo Kak ' + alumni.nama_lengkap + ', data Anda di ALSTAR — Alumni Sekolah Tarakanita (ID: ' + alumni.id_alumni + ') telah dikonfirmasi oleh ' + (adminName || 'Admin Tarakanita') + '.'
+        '[ALSTARKI] Data Alumni Anda Telah Terverifikasi',
+        'Halo Kak ' + alumni.nama_lengkap + ', data Anda di ALSTARKI — Alumni Sekolah Tarakanita (ID: ' + alumni.id_alumni + ') telah dikonfirmasi oleh ' + (adminName || 'Admin Tarakanita') + '.'
       );
     } catch (e) {
       Logger.log('Email confirm error: ' + e.message);

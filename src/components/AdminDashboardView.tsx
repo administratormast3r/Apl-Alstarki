@@ -274,8 +274,8 @@ export function AdminDashboardView({
 
   useEffect(() => {
     const onSchoolsChanged = () => setSchoolsRevision((v) => v + 1);
-    window.addEventListener('alstar-schools-changed', onSchoolsChanged);
-    return () => window.removeEventListener('alstar-schools-changed', onSchoolsChanged);
+    window.addEventListener('alstarki-schools-changed', onSchoolsChanged);
+    return () => window.removeEventListener('alstarki-schools-changed', onSchoolsChanged);
   }, []);
 
   useEffect(() => {
@@ -897,9 +897,9 @@ export function AdminDashboardView({
         setDetectedSpreadsheetUrl(nextSs);
       }
     };
-    window.addEventListener('alstar-connection-changed', handleConnectionChanged);
+    window.addEventListener('alstarki-connection-changed', handleConnectionChanged);
     return () => {
-      window.removeEventListener('alstar-connection-changed', handleConnectionChanged);
+      window.removeEventListener('alstarki-connection-changed', handleConnectionChanged);
     };
   }, []);
 
@@ -3584,7 +3584,7 @@ export function AdminDashboardView({
                       {item.no_whatsapp && (
                         <a
                           href={`https://wa.me/${normalizePhone(item.no_whatsapp)}?text=${encodeURIComponent(
-                            `Salam Tarakanita! ✨ Halo Kak ${item.nama_panggilan || item.nama_lengkap}, data pendaftaran alumni Anda di ALSTAR (Alumni Sekolah Tarakanita) ${item.unit_sekolah || 'Sekolah Yayasan Tarakanita'} (ID: ${item.id_alumni}) telah RESMI DIKONFIRMASI & DIVERIFIKASI oleh Pengurus. Profil Anda kini aktif di Direktori Publik. Terima kasih!`
+                            `Salam Tarakanita! ✨ Halo Kak ${item.nama_panggilan || item.nama_lengkap}, data pendaftaran alumni Anda di ALSTARKI (Alumni Sekolah Tarakanita) ${item.unit_sekolah || 'Sekolah Yayasan Tarakanita'} (ID: ${item.id_alumni}) telah RESMI DIKONFIRMASI & DIVERIFIKASI oleh Pengurus. Profil Anda kini aktif di Direktori Publik. Terima kasih!`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -6185,7 +6185,7 @@ export function AdminDashboardView({
                   type="text"
                   value={spreadsheetUrlInput}
                   onChange={(e) => setSpreadsheetUrlInput(e.target.value)}
-                  placeholder="https://s.id/db-alstar  atau  https://docs.google.com/spreadsheets/d/.../edit"
+                  placeholder="https://s.id/db-alstarki  atau  https://docs.google.com/spreadsheets/d/.../edit"
                   className="w-full min-h-[42px] px-3.5 text-sm bg-white dark:bg-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 font-mono"
                 />
                 <p className="text-[11px] text-slate-600 dark:text-slate-400">
@@ -6203,7 +6203,7 @@ export function AdminDashboardView({
                     type="text"
                     value={gasUrlInput}
                     onChange={(e) => setGasUrlInput(e.target.value)}
-                    placeholder="https://s.id/gs-alstar  atau  https://script.google.com/macros/s/.../exec"
+                    placeholder="https://s.id/gs-alstarki  atau  https://script.google.com/macros/s/.../exec"
                     className="flex-1 min-h-[44px] px-3.5 text-sm bg-white dark:bg-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#3E92CC] font-mono"
                   />
                   <button
@@ -6686,12 +6686,22 @@ export function AdminDashboardView({
                   )}
                 </div>
                 <div>
-                  <div className="font-display text-sm sm:text-base font-bold text-[#0A2463] dark:text-white">
-                    {inputAppName.trim() || DEFAULT_APP_NAME}
-                  </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                    {inputAppTagline.trim() || DEFAULT_APP_TAGLINE}
-                  </div>
+                  {(() => {
+                    const raw = inputAppName.trim() || DEFAULT_APP_NAME;
+                    const match = raw.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+                    const mainTitle = match ? match[1].trim() : raw;
+                    const subTitle = match ? match[2].trim() : '';
+                    return (
+                      <>
+                        <div className="font-display text-sm sm:text-base font-bold text-[#0A2463] dark:text-white leading-tight">
+                          {mainTitle}
+                        </div>
+                        <div className="text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 line-clamp-1">
+                          {subTitle || inputAppTagline.trim() || DEFAULT_APP_TAGLINE}
+                        </div>
+                      </>
+                    );
+                  })()}
                 </div>
               </div>
               <div className="hidden sm:flex items-center gap-2">
@@ -6894,7 +6904,7 @@ export function AdminDashboardView({
                   type="text"
                   value={inputAppName}
                   onChange={(e) => setInputAppName(e.target.value)}
-                  placeholder="mis. ALSTAR"
+                  placeholder="mis. ALSTARKI"
                   className="w-full min-h-[42px] px-3.5 bg-[#F8FAFC] dark:bg-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-[#0A2463] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E92CC]"
                 />
               </div>
@@ -6939,7 +6949,7 @@ export function AdminDashboardView({
                   onClick={() => {
                     setInputAppName(DEFAULT_APP_NAME);
                     setInputAppTagline(DEFAULT_APP_TAGLINE);
-                    setBrandingNotice('Nama dan tagline dikembalikan ke bawaan ALSTAR. Klik Simpan untuk menerapkan.');
+                    setBrandingNotice('Nama dan tagline dikembalikan ke bawaan ALSTARKI. Klik Simpan untuk menerapkan.');
                   }}
                   className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >

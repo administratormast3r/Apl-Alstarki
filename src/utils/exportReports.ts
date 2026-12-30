@@ -282,7 +282,7 @@ export async function exportAlumniToPdf(
   }
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(13);
-  doc.text('ALSTAR — Laporan Resmi Pendataan & Tracer Study Alumni (A4)', logoData ? 32 : 14, 11);
+  doc.text('ALSTARKI — Laporan Resmi Pendataan & Tracer Study Alumni (A4)', logoData ? 32 : 14, 11);
   doc.setFontSize(8.5);
   doc.text(
     `Jaringan Sekolah Yayasan Tarakanita  |  Cakupan: ${filterLabel}  |  Total: ${records.length} Alumni Terdata`,
@@ -337,7 +337,7 @@ export async function exportAlumniToPdf(
   });
 
   const safeName = filterLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  doc.save(`laporan-alumni-alstar-a4-${safeName}.pdf`);
+  doc.save(`laporan-alumni-alstarki-a4-${safeName}.pdf`);
 }
 
 export async function exportSingleAlumniToPdf(
@@ -362,7 +362,7 @@ export async function exportSingleAlumniToPdf(
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.text('ALSTAR — ARSIP BIODATA & TRACER STUDY ALUMNI', logoData ? 38 : 14, 13);
+  doc.text('ALSTARKI — ARSIP BIODATA & TRACER STUDY ALUMNI', logoData ? 38 : 14, 13);
 
   doc.setFontSize(9.5);
   doc.setFont('helvetica', 'normal');
@@ -507,7 +507,7 @@ export async function exportSingleAlumniToPdf(
   doc.setFontSize(7.5);
   doc.setTextColor(100, 116, 139);
   doc.text(
-    `Arsip Resmi ALSTAR (Alumni Sekolah Tarakanita) · Yayasan Tarakanita · Terakhir diperbarui: ${new Date(alumni.updated_at).toLocaleDateString('id-ID')}`,
+    `Arsip Resmi ALSTARKI (Alumni Sekolah Tarakanita) · Yayasan Tarakanita · Terakhir diperbarui: ${new Date(alumni.updated_at).toLocaleDateString('id-ID')}`,
     14,
     284
   );
@@ -557,7 +557,7 @@ export function exportDatabaseBackupJson(payload: {
 }): string {
   const now = new Date();
   const backupPayload = {
-    app: 'ALSTAR (Alumni Sekolah Tarakanita) — Jejaring & Tracer Study Alumni Yayasan Tarakanita',
+    app: 'ALSTARKI (Alumni Sekolah Tarakanita) — Jejaring & Tracer Study Alumni Yayasan Tarakanita',
     backup_version: '1.5',
     exported_at: now.toISOString(),
     exported_by: payload.exportedBy,
@@ -597,7 +597,7 @@ export function exportDatabaseBackupJson(payload: {
     2,
     '0'
   )}`;
-  const filename = `backup-database-alstar-${stamp}.json`;
+  const filename = `backup-database-alstarki-${stamp}.json`;
   a.href = url;
   a.download = filename;
   a.click();

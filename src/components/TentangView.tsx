@@ -30,8 +30,8 @@ export function TentangView({ onNavigate, onSelectUnit, totalAlumni, totalInfo }
 
   useEffect(() => {
     const syncSchools = () => setSchoolsRevision((v) => v + 1);
-    window.addEventListener('alstar-schools-changed', syncSchools);
-    return () => window.removeEventListener('alstar-schools-changed', syncSchools);
+    window.addEventListener('alstarki-schools-changed', syncSchools);
+    return () => window.removeEventListener('alstarki-schools-changed', syncSchools);
   }, []);
 
   const schoolUnits = useMemo(() => {
@@ -79,8 +79,8 @@ export function TentangView({ onNavigate, onSelectUnit, totalAlumni, totalInfo }
     },
     {
       icon: Database,
-      title: 'Menu Database 5 Tab, Code.gs v2.34.0, Subpath /alstar/ & Port Lokal 9630',
-      desc: 'Eksklusif untuk Super Admin: integrasi database Google Sheets & Code.gs v2.34.0 (5 tab: Data_Alumni 32 kolom, Users 10 kolom, Info_Reuni 13 kolom, Kategori_Agenda 6 kolom, Pengaturan 30 kunci, plus endpoint ping & getStats). Mendukung akses produksi di http://tarakanita.ddns.net/alstar/, server lokal port 9630, sinkronisasi antar-perangkat otomatis, dan pembaruan status DB setiap 1 menit.',
+      title: 'Menu Database 5 Tab, Code.gs v2.34.0, Subpath /alstarki/ & Port Lokal 9630',
+      desc: 'Eksklusif untuk Super Admin: integrasi database Google Sheets & Code.gs v2.34.0 (5 tab: Data_Alumni 32 kolom, Users 10 kolom, Info_Reuni 13 kolom, Kategori_Agenda 6 kolom, Pengaturan 30 kunci, plus endpoint ping & getStats). Mendukung akses produksi di http://tarakanita.ddns.net/alstarki/, server lokal port 9630, sinkronisasi antar-perangkat otomatis, dan pembaruan status DB setiap 1 menit.',
     },
     {
       icon: ShieldCheck,
@@ -106,9 +106,21 @@ export function TentangView({ onNavigate, onSelectUnit, totalAlumni, totalInfo }
                 <p className="text-xs font-bold uppercase tracking-wider text-[#3E92CC] dark:text-sky-300">
                   Tentang Aplikasi Resmi
                 </p>
-                <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] dark:text-sky-100">
-                  {appName === 'ALSTAR' ? 'ALSTAR (Alumni Sekolah Tarakanita)' : appName}
-                </h1>
+                {(() => {
+                  const match = String(appName || '').match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+                  const mainTitle = match ? match[1].trim() : appName;
+                  const subTitle = match ? match[2].trim() : 'Alumni Sekolah Tarakanita';
+                  return (
+                    <>
+                      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] dark:text-sky-100 leading-tight">
+                        {mainTitle}
+                      </h1>
+                      <p className="text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">
+                        {subTitle}
+                      </p>
+                    </>
+                  );
+                })()}
               </div>
             </div>
 

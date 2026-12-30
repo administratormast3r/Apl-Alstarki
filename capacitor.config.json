@@ -1,6 +1,6 @@
 {
-  "appId": "id.tarakanita.alstar",
-  "appName": "ALSTAR",
+  "appId": "id.tarakanita.alstarki",
+  "appName": "ALSTARKI",
   "webDir": "dist",
   "server": {
     "androidScheme": "https",

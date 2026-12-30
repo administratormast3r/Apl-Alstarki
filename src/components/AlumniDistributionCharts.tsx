@@ -193,13 +193,13 @@ export function AlumniDistributionCharts({
   useEffect(() => {
     const syncSchools = () => setSchoolsRevision((v) => v + 1);
     const syncCharts = () => setChartsMinimized(getChartsMinimizedLocal());
-    window.addEventListener('alstar-schools-changed', syncSchools);
-    window.addEventListener('alstar-charts-minimized-sync', syncCharts);
-    window.addEventListener('alstar-connection-changed', syncCharts);
+    window.addEventListener('alstarki-schools-changed', syncSchools);
+    window.addEventListener('alstarki-charts-minimized-sync', syncCharts);
+    window.addEventListener('alstarki-connection-changed', syncCharts);
     return () => {
-      window.removeEventListener('alstar-schools-changed', syncSchools);
-      window.removeEventListener('alstar-charts-minimized-sync', syncCharts);
-      window.removeEventListener('alstar-connection-changed', syncCharts);
+      window.removeEventListener('alstarki-schools-changed', syncSchools);
+      window.removeEventListener('alstarki-charts-minimized-sync', syncCharts);
+      window.removeEventListener('alstarki-connection-changed', syncCharts);
     };
   }, []);
 

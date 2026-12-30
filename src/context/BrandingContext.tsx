@@ -9,7 +9,7 @@ import {
 import { TarkiLogo } from '../components/TarkiLogo';
 import { resolveAppAssetUrl } from '../utils/appPath';
 
-export const DEFAULT_APP_NAME = 'ALSTAR';
+export const DEFAULT_APP_NAME = 'ALSTARKI (Alumni Sekolah Tarakanita)';
 export const DEFAULT_APP_TAGLINE =
   'Alumni Sekolah Tarakanita · Sistem Pendataan, Tracer Study & Jejaring Alumni Sekolah Yayasan Tarakanita';
 export const DEFAULT_APP_CREATOR = 'Antonius Seno Pratomo, S.Kom.';
@@ -23,10 +23,11 @@ const LEGACY_APP_TAGLINE =
 
 export function normalizeAppName(name?: string): string {
   const trimmed = String(name || '').trim();
-  if (!trimmed || trimmed.toUpperCase() === 'JEJAK TARKI') {
+  const upper = trimmed.toUpperCase();
+  if (!trimmed || upper === 'JEJAK TARKI' || upper === 'ALSTAR' || upper === 'ALSTARKI') {
     return DEFAULT_APP_NAME;
   }
-  return trimmed;
+  return trimmed.replace(/\bALSTAR\b/gi, 'ALSTARKI');
 }
 
 export function normalizeAppTagline(tagline?: string): string {
@@ -34,7 +35,7 @@ export function normalizeAppTagline(tagline?: string): string {
   if (!trimmed || trimmed === LEGACY_APP_TAGLINE) {
     return DEFAULT_APP_TAGLINE;
   }
-  return trimmed;
+  return trimmed.replace(/\bALSTAR\b/gi, 'ALSTARKI');
 }
 
 export interface BannerPreset {
@@ -108,11 +109,11 @@ interface BrandingContextType extends BrandingConfig {
 const BrandingContext = createContext<BrandingContextType | undefined>(undefined);
 
 export const BRANDING_STORAGE_KEYS = {
-  APP_NAME: 'alstar_app_name_v1',
-  APP_TAGLINE: 'alstar_app_tagline_v1',
-  APP_CREATOR: 'alstar_app_creator_v1',
-  LOGO_URL: 'alstar_logo_url_v1',
-  BANNER_URL: 'alstar_banner_url_v1',
+  APP_NAME: 'alstarki_app_name_v1',
+  APP_TAGLINE: 'alstarki_app_tagline_v1',
+  APP_CREATOR: 'alstarki_app_creator_v1',
+  LOGO_URL: 'alstarki_logo_url_v1',
+  BANNER_URL: 'alstarki_banner_url_v1',
 };
 
 export function getStoredBranding(): BrandingConfig {
@@ -183,7 +184,7 @@ export function saveStoredBranding(config: Partial<BrandingConfig>): void {
     appCreator: DEFAULT_APP_CREATOR,
   };
   try {
-    window.dispatchEvent(new CustomEvent('alstar-branding-sync', { detail }));
+    window.dispatchEvent(new CustomEvent('alstarki-branding-sync', { detail }));
   } catch {
     // ignore
   }
@@ -204,7 +205,7 @@ export function resetStoredBranding(): void {
     bannerUrl: DEFAULT_BANNER_URL,
   };
   try {
-    window.dispatchEvent(new CustomEvent('alstar-branding-sync', { detail }));
+    window.dispatchEvent(new CustomEvent('alstarki-branding-sync', { detail }));
   } catch {
     // ignore
   }
@@ -220,10 +221,10 @@ export function BrandingProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     syncFromStorage();
     const handleSync = () => syncFromStorage();
-    window.addEventListener('alstar-branding-sync', handleSync);
+    window.addEventListener('alstarki-branding-sync', handleSync);
     window.addEventListener('storage', handleSync);
     return () => {
-      window.removeEventListener('alstar-branding-sync', handleSync);
+      window.removeEventListener('alstarki-branding-sync', handleSync);
       window.removeEventListener('storage', handleSync);
     };
   }, [syncFromStorage]);

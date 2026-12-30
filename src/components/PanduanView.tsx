@@ -95,7 +95,10 @@ export function PanduanView({ session }: PanduanViewProps) {
                 Dokumentasi &amp; Buku Panduan Resmi
               </p>
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] dark:text-sky-100">
-                Buku Panduan Pengguna {appName} (Alumni Sekolah Tarakanita)
+                Buku Panduan Pengguna{' '}
+                {appName.toLowerCase().includes('alumni sekolah tarakanita')
+                  ? appName
+                  : `${appName} (Alumni Sekolah Tarakanita)`}
               </h1>
             </div>
           </div>

@@ -51,14 +51,28 @@ export function Navbar({
       <header className="sticky top-0 z-30 h-14 md:h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
           {/* Zone 1: Brand mark + Official Logo */}
-          <button
-            type="button"
-            onClick={() => onNavigate('beranda')}
-            className="inline-flex items-center gap-2.5 font-display text-lg md:text-xl font-bold tracking-tight text-[#0A2463] dark:text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E92CC] rounded"
-          >
-            <AppLogo size={30} />
-            <span>{appName}</span>
-          </button>
+          {(() => {
+            const match = String(appName || '').match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+            const mainTitle = match ? match[1].trim() : appName;
+            const subTitle = match ? match[2].trim() : 'Alumni Sekolah Tarakanita';
+            return (
+              <button
+                type="button"
+                onClick={() => onNavigate('beranda')}
+                className="inline-flex items-center gap-2.5 text-left text-[#0A2463] dark:text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E92CC] rounded"
+              >
+                <AppLogo size={32} />
+                <span className="flex flex-col leading-none">
+                  <span className="font-display text-base md:text-lg font-bold tracking-tight">
+                    {mainTitle}
+                  </span>
+                  <span className="mt-0.5 font-sans text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400">
+                    {subTitle}
+                  </span>
+                </span>
+              </button>
+            );
+          })()}
 
           {/* Zone 2: 5 single-line text nav links (Desktop) */}
           <nav className="hidden md:flex items-center gap-6" aria-label="Navigasi Utama">

@@ -3,7 +3,7 @@ import { adminSaveSettingsPatch } from '../services/alumniService';
 
 export type ThemeMode = 'light' | 'dark';
 
-const THEME_STORAGE_KEY = 'alstar_theme_v1';
+const THEME_STORAGE_KEY = 'alstarki_theme_v1';
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -54,9 +54,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         setThemeState(detail);
       }
     };
-    window.addEventListener('alstar-theme-sync', handleSync);
+    window.addEventListener('alstarki-theme-sync', handleSync);
     return () => {
-      window.removeEventListener('alstar-theme-sync', handleSync);
+      window.removeEventListener('alstarki-theme-sync', handleSync);
     };
   }, []);
 

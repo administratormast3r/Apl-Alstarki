@@ -1115,7 +1115,7 @@ const SAMPLE_PROFILES_BY_UNIT: Record<string, [SampleProfileTemplate, SampleProf
       jabatan_posisi: 'Mahasiswi & Data Science Intern',
       nama_perusahaan: 'Pusat Riset Data Nasional',
       waktu_tunggu_kerja: '-',
-      kesan_pesan: 'ALSTAR (Alumni Sekolah Tarakanita) menyatukan seluruh alumni unit Tarakanita dari berbagai daerah di Indonesia.',
+      kesan_pesan: 'ALSTARKI (Alumni Sekolah Tarakanita) menyatukan seluruh alumni unit Tarakanita dari berbagai daerah di Indonesia.',
       bersedia_mentor: 'Ya',
     },
   ],

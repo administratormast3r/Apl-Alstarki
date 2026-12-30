@@ -1,7 +1,7 @@
 {
-  "name": "ALSTAR — Alumni Sekolah Tarakanita",
-  "short_name": "ALSTAR",
-  "description": "ALSTAR (Alumni Sekolah Tarakanita) — Portal Resmi Pendataan, Tracer Study, dan Jejaring Persaudaraan Alumni Seluruh Sekolah Yayasan Tarakanita.",
+  "name": "ALSTARKI — Alumni Sekolah Tarakanita",
+  "short_name": "ALSTARKI",
+  "description": "ALSTARKI (Alumni Sekolah Tarakanita) — Portal Resmi Pendataan, Tracer Study, dan Jejaring Persaudaraan Alumni Seluruh Sekolah Yayasan Tarakanita.",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#F8FAFC",

@@ -1,4 +1,4 @@
-name: Build Android APK (ALSTAR)
+name: Build Android APK (ALSTARKI)
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-android-apk:
-    name: Build APK Mobile ALSTAR
+    name: Build APK Mobile ALSTARKI
     runs-on: ubuntu-latest
 
     steps:
@@ -135,13 +135,13 @@ jobs:
             exit 1
           fi
           mkdir -p release-apk
-          cp "$APK_SOURCE" release-apk/ALSTAR-mobile.apk
-          ls -lh release-apk/ALSTAR-mobile.apk
+          cp "$APK_SOURCE" release-apk/ALSTARKI-mobile.apk
+          ls -lh release-apk/ALSTARKI-mobile.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v6
         with:
-          name: ALSTAR-Android-APK
-          path: release-apk/ALSTAR-mobile.apk
+          name: ALSTARKI-Android-APK
+          path: release-apk/ALSTARKI-mobile.apk
           if-no-files-found: error
           retention-days: 30

@@ -24,16 +24,16 @@ export interface RoleManualSpec {
 export const USER_MANUAL_GUIDES: RoleManualSpec[] = [
   {
     roleId: 'alumni',
-    title: 'Buku Panduan Alumni & Pengunjung Umum · ALSTAR',
+    title: 'Buku Panduan Alumni & Pengunjung Umum · ALSTARKI',
     subtitle: 'Logo Resmi Tarakanita, Status DB Navbar 1 Menit, Grafik Interaktif + Minimize, Direktori & Tracer Auto-Fit (Notif 5 Detik)',
     targetAudience: 'Seluruh Lulusan Unit Sekolah Yayasan Tarakanita (Angkatan 1 s.d. Terbaru)',
     accessSummary: [
-      'Mengakses portal ALSTAR (logo resmi Yayasan Tarakanita) melalui http://tarakanita.ddns.net/alstar/, server lokal http://localhost:9630 (atau http://localhost:9630/alstar/), maupun aplikasi Android dengan konfigurasi database tersinkron otomatis dari server lokal.',
+      'Mengakses portal ALSTARKI (logo resmi Yayasan Tarakanita) melalui http://tarakanita.ddns.net/alstarki/, server lokal http://localhost:9630 (atau http://localhost:9630/alstarki/), maupun aplikasi Android dengan konfigurasi database tersinkron otomatis dari server lokal.',
       'Melihat indikator status koneksi Database (Online/Offline) di bilah navigasi atas yang diperbarui otomatis setiap 1 menit, serta 4 grafik Recharts interaktif yang dapat di-Minimize di Beranda.',
       'Mengklik batang grafik Angkatan, Unit Sekolah, atau Bidang Pekerjaan di Beranda untuk langsung membuka Direktori yang tersaring sesuai pilihan tersebut.',
       'Menyaring Direktori menggunakan filter "Pilih Unit Sekolah" (termasuk unit sekolah tambahan dari Super Admin), Angkatan, Kota Domisili, Bidang Industri, serta mode "Kelompok Unit Sekolah" atau "Grid Gabungan".',
       'Mengisi atau memperbarui formulir Tracer Study Mandiri dengan fitur "Cek Status & Muat Data" anti-duplikasi serta unggah Foto Profil (auto-fit 400×400 px); seluruh notifikasi berhasil/gagal menutup otomatis dalam 5 detik.',
-      'Membaca informasi latar belakang ALSTAR, pembuat resmi terkunci sistem (Antonius Seno Pratomo, S.Kom.), nilai inti Cc5, dan komitmen privasi di menu "Tentang".',
+      'Membaca informasi latar belakang ALSTARKI, pembuat resmi terkunci sistem (Antonius Seno Pratomo, S.Kom.), nilai inti Cc5, dan komitmen privasi di menu "Tentang".',
     ],
     chapters: [
       {
@@ -73,11 +73,11 @@ export const USER_MANUAL_GUIDES: RoleManualSpec[] = [
   },
   {
     roleId: 'koordinator',
-    title: 'Buku Panduan Koordinator Alumni (<Nama Sekolah>) · ALSTAR',
+    title: 'Buku Panduan Koordinator Alumni (<Nama Sekolah>) · ALSTARKI',
     subtitle: 'Menu di Atas Banner, Grafik Sekolah Asal (Bisa Minimize), PDF Khusus Sekolah Asal, Impor Excel Langsung ke DB & Notif 5 Detik',
     targetAudience: 'Koordinator Alumni <Nama Sekolah> (contoh: Koordinator Alumni SMA Tarakanita Citra Raya)',
     accessSummary: [
-      'Login melalui "Masuk Pengurus" pada ALSTAR (http://tarakanita.ddns.net/alstar/ atau http://localhost:9630) menggunakan akun Koordinator Alumni. Seluruh tombol menu workspace berada rapi di atas banner pengurus.',
+      'Login melalui "Masuk Pengurus" pada ALSTARKI (http://tarakanita.ddns.net/alstarki/ atau http://localhost:9630) menggunakan akun Koordinator Alumni. Seluruh tombol menu workspace berada rapi di atas banner pengurus.',
       'Antrean Konfirmasi & "Konfirmasi Semua": hanya menampilkan dan memverifikasi alumni baru yang berasal dari sekolah asal koordinator tersebut (lintas semua angkatan) — tidak pernah mengonfirmasi alumni dari unit sekolah lain.',
       'Cetak Laporan PDF Sekolah Asal: pilihan unit pada Cetak PDF otomatis terkunci ke sekolah asal koordinator (misal hanya SMA Tarakanita Citra Raya), tidak dapat mencetak laporan sekolah lain.',
       'Tab Data Alumni menampilkan statistik Recharts yang masing-masing grafiknya dapat di-Minimize, Menu Filter Status Verifikasi, switcher [Tabel | Grid Kartu] per 10 data, Impor Excel yang langsung mengirim data ke Google Sheets, serta notifikasi berhasil/gagal yang menutup otomatis dalam 5 detik.',
@@ -110,14 +110,14 @@ export const USER_MANUAL_GUIDES: RoleManualSpec[] = [
   },
   {
     roleId: 'super_admin',
-    title: 'Buku Panduan Super Admin Sekolah & Yayasan · ALSTAR',
+    title: 'Buku Panduan Super Admin Sekolah & Yayasan · ALSTARKI',
     subtitle: 'PDF Per Unit Sekolah, Reset Database & Contoh Data, Kategori Sekolah Kustom, Sync Lintas Perangkat, Code.gs v2.34.0 & Port 9630',
     targetAudience: 'Tim Humas, IT Sekolah, & Pengurus Pusat Yayasan Tarakanita',
     accessSummary: [
       'Akses penuh lintas seluruh unit Sekolah Tarakanita: menu workspace berada di atas banner pengurus, indikator Status Database Online/Offline di Navbar diperbarui tiap 1 menit, serta semua notifikasi sukses/gagal menutup otomatis dalam 5 detik.',
       'Tab Data Alumni: seluruh grafik Recharts dapat di-Minimize (status tersimpan di DB), Filter Status Verifikasi, switcher [Tabel | Grid Kartu] per 10 data, Upload Excel langsung terkirim ke DB (adminImportAlumni), serta Cetak PDF yang dapat memilih "Semua Unit Sekolah" atau unit sekolah tertentu.',
       'Tab Pengaturan Tampilan: logo bawaan resmi Yayasan Tarakanita, pengembang terkunci (Antonius Seno Pratomo, S.Kom.), 4 banner preset Tarakanita / unggah Banner (1200×450 px) & Logo (256×256 px) auto-fit ke DB, serta fitur Kategori / Unit Sekolah Tambahan (custom_school_units).',
-      'Tab Database: fitur Reset Data Database (menghapus alumni, agenda reuni, kategori kustom, & akun Koordinator sambil mempertahankan Pengaturan & akun Super Admin) berdampingan dengan Isi Contoh Data, serta sinkronisasi otomatis link database lintas komputer/HP via server lokal (http://localhost:9630 atau http://tarakanita.ddns.net/alstar/).',
+      'Tab Database: fitur Reset Data Database (menghapus alumni, agenda reuni, kategori kustom, & akun Koordinator sambil mempertahankan Pengaturan & akun Super Admin) berdampingan dengan Isi Contoh Data, serta sinkronisasi otomatis link database lintas komputer/HP via server lokal (http://localhost:9630 atau http://tarakanita.ddns.net/alstarki/).',
       'Sinkronisasi penuh Google Sheets melalui Code.gs v2.34.0 (5 tab, 30 kunci Pengaturan, endpoint ?action=ping, ?action=getStats, adminImportAlumni, adminResetDatabase) dan build Android APK via GitHub Actions.',
     ],
     chapters: [
@@ -150,7 +150,7 @@ export const USER_MANUAL_GUIDES: RoleManualSpec[] = [
           'Super Admin dapat mengonfirmasi pendaftar alumni dari seluruh unit sekolah melalui tab "Antrean Konfirmasi" (satuan maupun "Konfirmasi Semua" dengan dialog konfirmasi).',
           'Di tab "Manajemen Akun PIC", gunakan Filter Bar, switcher [Tabel | Grid Kartu], Bulk Edit/Hapus, serta tombol "Login" untuk bertukar pengguna ke akun Koordinator.',
           'Di tab "Kelola Agenda", klik "Setujui" atau "Tolak" pada usulan pengumuman atau kategori agenda baru dari Koordinator Alumni, dan unggah poster agenda auto-fit 960×540 px.',
-          'Tip Keamanan Login: klik tombol tersembunyi "DB" di pojok kanan bawah modal Login (atau klik logo ALSTAR 3 kali / tekan Alt+G) untuk membuka pengaturan Link Google Script sebelum masuk.',
+          'Tip Keamanan Login: klik tombol tersembunyi "DB" di pojok kanan bawah modal Login (atau klik logo ALSTARKI 3 kali / tekan Alt+G) untuk membuka pengaturan Link Google Script sebelum masuk.',
         ],
       },
       {
@@ -160,7 +160,7 @@ export const USER_MANUAL_GUIDES: RoleManualSpec[] = [
         steps: [
           'Pada tab "Pengaturan Tampilan", Super Admin dapat menambahkan unit sekolah Tarakanita baru pada bagian "Kategori / Unit Sekolah Tarakanita Tambahan" (custom_school_units) serta mengatur logo/banner auto-fit ke database via "Simpan Pengaturan Tampilan".',
           'Pada tab "Database", gunakan "Isi Contoh Data" untuk simulasi data cepat, atau "Reset Data Database" untuk membersihkan seluruh data alumni, agenda, dan akun Koordinator sambil tetap mempertahankan akun Super Admin serta seluruh Pengaturan Tampilan.',
-          'Saat link Database & Apps Script disimpan pada server lokal (npm run start:local di port 9630 / http://tarakanita.ddns.net/alstar/), file server-db-config.json otomatis membagikan koneksi database tersebut ke seluruh komputer dan HP lain yang membuka aplikasi.',
+          'Saat link Database & Apps Script disimpan pada server lokal (npm run start:local di port 9630 / http://tarakanita.ddns.net/alstarki/), file server-db-config.json otomatis membagikan koneksi database tersebut ke seluruh komputer dan HP lain yang membuka aplikasi.',
           'Pastikan spreadsheet terhubung ke Code.gs v2.34.0 (5 tab, 30 kunci Pengaturan, ?action=ping & ?action=getStats). Untuk distribusi mobile Android, gunakan workflow GitHub Actions (.github/workflows/build-apk.yml).',
         ],
       },
@@ -243,7 +243,7 @@ export function renderManualScreenshotPng(screenId: ScreenshotId): string {
 
   ctx.fillStyle = '#0A2463';
   ctx.font = 'bold 18px sans-serif';
-  ctx.fillText('ALSTAR', 66, 34);
+  ctx.fillText('ALSTARKI', 66, 34);
 
   const navLabels = ['Beranda', 'Direktori', 'Isi Tracer', 'Agenda', 'Panduan', 'Tentang'];
   let navX = 230;
@@ -912,7 +912,7 @@ export function renderManualScreenshotPng(screenId: ScreenshotId): string {
     drawRoundedRect(ctx, 846, 483, 32, 26, 6, '#FFFFFF', '#CBD5E1');
     ctx.fillText('›', 859, 500);
   } else {
-    // Dedicated Screenshot: 'sync' — Tab Database Code.gs v2.34.0, Reset DB, Kategori Sekolah Kustom, Subpath /alstar/, Port 9630 & APK
+    // Dedicated Screenshot: 'sync' — Tab Database Code.gs v2.34.0, Reset DB, Kategori Sekolah Kustom, Subpath /alstarki/, Port 9630 & APK
     ctx.fillStyle = '#0A2463';
     ctx.font = 'bold 18px sans-serif';
     ctx.fillText('Tab Database (Code.gs v2.34.0), Reset Data, Status DB 1 Menit & Port 9630', 28, 88);
@@ -946,7 +946,7 @@ export function renderManualScreenshotPng(screenId: ScreenshotId): string {
 
     ctx.fillStyle = '#64748B';
     ctx.font = '10.5px sans-serif';
-    ctx.fillText('Sinkron terakhir: 12 Des 2026 · Code.gs v2.34.0 · Status DB Navbar 1m · Lokal Port 9630 & /alstar/.', 46, 192);
+    ctx.fillText('Sinkron terakhir: 12 Des 2026 · Code.gs v2.34.0 · Status DB Navbar 1m · Lokal Port 9630 & /alstarki/.', 46, 192);
 
     // Link Spreadsheet & Link Web App GS Configuration Card
     drawRoundedRect(ctx, 28, 220, 904, 294, 12, '#FFFFFF', '#E2E8F0');
@@ -960,7 +960,7 @@ export function renderManualScreenshotPng(screenId: ScreenshotId): string {
     drawRoundedRect(ctx, 46, 276, 720, 34, 8, '#ECFDF5', '#34D399');
     ctx.fillStyle = '#064E3B';
     ctx.font = '11.5px sans-serif';
-    ctx.fillText('https://s.id/db-alstar (Database Resmi ALSTAR Google Spreadsheet)', 60, 297);
+    ctx.fillText('https://s.id/db-alstarki (Database Resmi ALSTARKI Google Spreadsheet)', 60, 297);
 
     drawRoundedRect(ctx, 776, 276, 138, 34, 8, '#059669');
     ctx.fillStyle = '#FFFFFF';
@@ -973,7 +973,7 @@ export function renderManualScreenshotPng(screenId: ScreenshotId): string {
     drawRoundedRect(ctx, 46, 338, 588, 34, 8, '#F8FAFC', '#3E92CC');
     ctx.fillStyle = '#0F172A';
     ctx.font = '11.5px sans-serif';
-    ctx.fillText('https://s.id/gs-alstar (Backend API ALSTAR v2.34.0)', 60, 359);
+    ctx.fillText('https://s.id/gs-alstarki (Backend API ALSTARKI v2.34.0)', 60, 359);
 
     drawRoundedRect(ctx, 646, 338, 120, 34, 8, '#FFFFFF', '#CBD5E1');
     ctx.fillStyle = '#334155';
@@ -991,7 +991,7 @@ export function renderManualScreenshotPng(screenId: ScreenshotId): string {
     ctx.fillText("google-apps-script/Code.gs (v2.34.0) · 30 Kunci Pengaturan · Pengembang: Antonius Seno Pratomo, S.Kom.", 62, 412);
     ctx.fillStyle = '#CBD5E1';
     ctx.font = '10.5px monospace';
-    ctx.fillText('Publik: http://tarakanita.ddns.net/alstar/ · Lokal: http://localhost:9630 (dan http://localhost:9630/alstar/).', 62, 438);
+    ctx.fillText('Publik: http://tarakanita.ddns.net/alstarki/ · Lokal: http://localhost:9630 (dan http://localhost:9630/alstarki/).', 62, 438);
     ctx.fillText('Sync Otomatis Lintas Perangkat (server-db-config.json) · Notifikasi Auto-Tutup 5 Detik · PDF Per Unit.', 62, 458);
     ctx.fillStyle = '#FBBF24';
     ctx.fillText('Tip: Pengaturan Database sebelum login tersedia tersembunyi di Login (klik logo 3x atau Alt+G).', 62, 482);
@@ -1018,7 +1018,7 @@ export async function downloadUserManualPdf(roleId: ManualRoleId): Promise<void>
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.text('DOKUMEN BUKU PANDUAN PENGGUNA · ALSTAR (Alumni Sekolah Tarakanita)', logoData ? 45 : 14, 14);
+  doc.text('DOKUMEN BUKU PANDUAN PENGGUNA · ALSTARKI (Alumni Sekolah Tarakanita)', logoData ? 45 : 14, 14);
   doc.setFontSize(16);
   doc.text(spec.title, logoData ? 45 : 14, 23);
   doc.setFont('helvetica', 'normal');
@@ -1094,11 +1094,11 @@ export async function downloadUserManualPdf(roleId: ManualRoleId): Promise<void>
     doc.setFontSize(8);
     doc.setTextColor(148, 163, 184);
     doc.text(
-      `ALSTAR (Alumni Sekolah Tarakanita) · Buku Panduan (${spec.roleId.toUpperCase()}) · Pembuat: Antonius Seno Pratomo, S.Kom. · Hal ${p}/${pageCount}`,
+      `ALSTARKI (Alumni Sekolah Tarakanita) · Buku Panduan (${spec.roleId.toUpperCase()}) · Pembuat: Antonius Seno Pratomo, S.Kom. · Hal ${p}/${pageCount}`,
       14,
       289
     );
   }
 
-  doc.save(`buku-panduan-alstar-${spec.roleId}.pdf`);
+  doc.save(`buku-panduan-alstarki-${spec.roleId}.pdf`);
 }

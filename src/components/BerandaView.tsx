@@ -45,8 +45,8 @@ export function BerandaView({
 
   useEffect(() => {
     const syncSchools = () => setSchoolsRevision((v) => v + 1);
-    window.addEventListener('alstar-schools-changed', syncSchools);
-    return () => window.removeEventListener('alstar-schools-changed', syncSchools);
+    window.addEventListener('alstarki-schools-changed', syncSchools);
+    return () => window.removeEventListener('alstarki-schools-changed', syncSchools);
   }, []);
 
   const schoolUnits = useMemo(() => {
